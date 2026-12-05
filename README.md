@@ -4,13 +4,13 @@
 
 I build tools that help answer a deceptively simple question: **when an AI agent says “done,” what can you actually verify?** My work focuses on checking action outcomes, comparing skills across agents, and making experiments easy to reproduce.
 
-[Try the OpenActionProof demo](https://github.com/splucasaugusto666/OpenActionProof/blob/main/docs/QUICKSTART.md) · [Browse the research artifacts](research/README.md) · [Português (BR)](#em-português)
+[Try the OpenActionProof CLI demo](https://github.com/splucasaugusto666/OpenActionProof#try-it) · [Browse the research artifacts](research/README.md) · [Português (BR)](#em-português)
 
 ## Start with OpenActionProof
 
-An agent reports that it wrote a file. The file is missing. **OpenActionProof** checks the observed state against an expectation set before the action. The offline demo shows what happens when the write succeeds, when the success claim is false, and when the evidence is incomplete.
+An agent reports that it wrote a file. The file is missing. **OpenActionProof** checks the observed state against an expectation set before the action. The offline CLI demo shows a successful write, a false completion claim, and a partial write followed by a timeout.
 
-[Five-minute quickstart](https://github.com/splucasaugusto666/OpenActionProof/blob/main/docs/QUICKSTART.md) · [Research preview release](https://github.com/splucasaugusto666/OpenActionProof/releases/tag/v0.9.0rc2) · [Open evaluation questions](https://github.com/splucasaugusto666/OpenActionProof/issues/2)
+[Python example](https://github.com/splucasaugusto666/OpenActionProof/blob/main/docs/QUICKSTART.md) · [Research preview release](https://github.com/splucasaugusto666/OpenActionProof/releases/tag/v0.9.0rc2) · [Open evaluation questions](https://github.com/splucasaugusto666/OpenActionProof/issues/2)
 
 ## More projects
 
@@ -31,4 +31,4 @@ These are independent, AI-assisted research artifacts, not peer-reviewed publica
 
 ## Em português
 
-Sou Lucas Augusto, pesquisador independente no Brasil. Crio ferramentas abertas para verificar se agentes de IA fizeram o que disseram ter feito. Pra começar, veja a [demonstração do OpenActionProof](https://github.com/splucasaugusto666/OpenActionProof/blob/main/docs/QUICKSTART.md) ou explore os [experimentos e dados](research/README.md).
+Sou Lucas Augusto, pesquisador independente no Brasil. Crio ferramentas abertas para verificar se agentes de IA fizeram o que disseram ter feito. Pra começar, veja a [demonstração do OpenActionProof](https://github.com/splucasaugusto666/OpenActionProof#try-it) ou explore os [experimentos e dados](research/README.md).
