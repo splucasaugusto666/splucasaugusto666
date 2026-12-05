@@ -1,42 +1,34 @@
-# Lucas Augusto — Independent AI Research
+# Lucas Augusto
 
-**Research focus: Reliable, Interoperable & Verifiable AI Systems**
+**Independent AI researcher · Open-source developer · Brazil**
 
-I develop open-source research prototypes and reproducible experiments on the reliability of AI-assisted systems, interoperability of agent infrastructure, and deterministic validation of structured data.
+I build tools that help answer a deceptively simple question: **when an AI agent says “done,” what can you actually verify?** My work focuses on checking action outcomes, comparing skills across agents, and making experiments easy to reproduce.
 
-| Project | Research question | Current maturity |
+[Try the OpenActionProof CLI demo](https://github.com/splucasaugusto666/OpenActionProof#try-it) · [Browse the research artifacts](research/README.md) · [Português (BR)](#em-português)
+
+## Start with OpenActionProof
+
+An agent reports that it wrote a file. The file is missing. **OpenActionProof** checks the observed state against an expectation set before the action. The offline CLI demo shows a successful write, a false completion claim, and a partial write followed by a timeout.
+
+[Python example](https://github.com/splucasaugusto666/OpenActionProof/blob/main/docs/QUICKSTART.md) · [Research preview release](https://github.com/splucasaugusto666/OpenActionProof/releases/tag/v0.9.0rc2) · [Open evaluation questions](https://github.com/splucasaugusto666/OpenActionProof/issues/2)
+
+## More projects
+
+| Project | What you can try | Status |
 | --- | --- | --- |
-| [OpenActionProof](https://github.com/splucasaugusto666/OpenActionProof) | How can an observer distinguish a claimed action from verified outcomes, including partial failure and missing attribution? | Research preview; controlled local experiments |
-| [SkillParity](https://github.com/splucasaugusto666/skillparity) | How can file-level drift across agent skill catalogs be detected reproducibly? | Released CLI; file parity is not semantic equivalence |
-| [Fitness Programming Toolkit](https://github.com/splucasaugusto666/fitness-programming-toolkit) | How can structured domain data be validated and exported deterministically in AI-assisted workflows? | Alpha; structural validation, not clinical or exercise advice |
+| [SkillParity](https://github.com/splucasaugusto666/skillparity) | Compare the files behind the same skill across coding agents. It checks file parity, not whether agents behave the same way. | Released CLI |
+| [EGPL Runtime](https://github.com/splucasaugusto666/egpl-runtime) | Run a local experiment where a model's answer is accepted only after it passes a predefined check. | Research preview |
+| [Skill Evidence Lab](https://github.com/splucasaugusto666/skill-evidence-lab) | Validate and compare skill packages offline without executing the skills. | Research prototype |
+| [Fitness Programming Toolkit](https://github.com/splucasaugusto666/fitness-programming-toolkit) | Validate workout-plan data, count planned sets and reps, and export to CSV. | Alpha |
 
+## Research you can inspect
 
-**Start here:** [Research artifact index and one-command results audit](research/README.md) · [Global adoption and authority scorecard](research/ADOPTION.md).
+- [RIV-002: Final state vs. side effects](research/RIV-002/REPORT.md) tests a pinned file verifier in controlled local scenarios.
+- [RIV-004: Matched SQLite verifier comparison](research/RIV-004/REPORT.md) compares two implementations under the same exact-state setup and reports where they tied.
+- [Full research index](research/README.md) links to protocols, code, data, limitations, and audit instructions.
 
-The research investigates AI agent reliability, outcome verification, evidence integrity, and cross-agent interoperability. Each study exposes its protocol, executable code, recorded data, limitations and reproduction instructions. The aggregate audit checks published metrics from raw records; it is not an independent replication or a ranking of deployed AI systems.
+These are independent, AI-assisted research artifacts, not peer-reviewed publications or production guarantees. I welcome independent replications, counterexamples, and reproducible bug reports via project issues.
 
-## Research practice
+## Em português
 
-- State falsifiable hypotheses and explicit trust assumptions.
-- Separate observations, claims, attribution and uncertainty.
-- Publish reproducible code, baseline definitions, negative results and limitations.
-- Prefer independent replication to self-reported performance.
-- Disclose material AI assistance in research artifacts and review all claims before external submission.
-
-This is an independent portfolio, not an institutional affiliation or a claim of peer-reviewed publications. External review and reproducible bug reports are welcome through each project's issue tracker.
-
-## Research log
-
-- [RIV-001 — Correlated evidence and verifier abstention](research/RIV-001/REPORT.md): exploratory exhaustive 16-state model with pre-execution protocol, baselines, raw results and negative controls. Not a peer-reviewed paper or a deployed-agent benchmark. Owner review pending.
-
-- [Research opportunities and publication readiness](research/OPPORTUNITIES.md): dated routes, contribution constraints and next research gates.
-
-- [RIV-002 — Outcome verification under collateral and transient effects](research/RIV-002/REPORT.md): actual pinned OpenActionProof file verifier, 12 controlled filesystem scenarios, three baselines, reproducible results and negative findings. Not an evaluation of later scoped modules or live agents.
-
-- [RIV-003 — Evidence granularity and observability limits](research/RIV-003/REPORT.md): 341 histories across four trust regimes, executable model and negative controls; no external product ranking.
-
-- [APEX competitive evaluation charter](research/APEX.md): reference landscape, fixed proposed 100-point rubric, and gates for comparable verifier evaluations.
-
-- [RIV-004 — Matched SQLite verifier comparison](research/RIV-004/REPORT.md): actual pinned OpenActionProof and Verieffect implementations evaluated in CI; matched exact-state configurations tie (3/10 false accepts). Raw observations, reproduction commands and limitations published.
-
-- [RIV-005 — Restricting effects versus verifying outcomes](research/RIV-005/REPORT.md): complete-plan SQLite broker prototype, 24 primary evaluations and seven controls; zero false accepts in the mediated fixture, with explicit bypass counterexamples.
+Sou Lucas Augusto, pesquisador independente no Brasil. Crio ferramentas abertas para verificar se agentes de IA fizeram o que disseram ter feito. Pra começar, veja a [demonstração do OpenActionProof](https://github.com/splucasaugusto666/OpenActionProof#try-it) ou explore os [experimentos e dados](research/README.md).
