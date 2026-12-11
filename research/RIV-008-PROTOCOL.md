@@ -1,0 +1,9 @@
+# RIV-007 — Evidence checkpoint (2026-12-01)
+
+AI-assisted research; owner review pending. Local reproduction of the previously recorded 15-case SQLite subprocess experiment produced SHA-256 9e07f86009cd54114eafaf61b9ef2d648551cfa8240f014fc0e099fb83c3bc07, identical to the retained results. Source Git blob fe5a824f57ffd26d1e12633dcd88f8af19f1dbcb. Blind retry duplicated effects in 2/5 cases; observation and provider idempotency in 0/5 each. Observation abstained once. This is not independent replication. The experiment waits for worker exit, so cannot establish safety with in-flight requests. No superiority over native idempotency.
+
+## Prospective RIV-008 protocol
+Test a delayed live worker against a recovery worker, with explicit barriers rather than timing assumptions. Freeze cases before execution: original committed, original absent and terminated, original absent but live, observer unavailable, and conflicting request identity. Compare blind retry, read-before-retry, provider idempotency and capability-aware abstention. Measure duplicate effects, missing effects, abstentions and completion separately. Include an intentionally incorrect capability declaration as a negative control. A safety claim is falsified by any duplicate under the declared trusted contract; a liveness claim is falsified by an avoidable missing effect under confirmed safe retry conditions. No claim of superiority unless both safety and completion improve under matched contracts. No experiment executed under this protocol yet.
+
+## Coordination
+Profile PR #1 and OpenActionProof PR #23 returned open; no user open PRs returned for SkillParity or FPTK. APEX and ADOPTION rubrics unchanged. No adoption aggregate, external submissions or spending. Full RIV-006/007 artifact publication and independent fixtures remain pending. This checkpoint records evidence, not a peer-reviewed publication.

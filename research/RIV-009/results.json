@@ -1,0 +1,219 @@
+{
+  "rows": [
+    {
+      "case": "valid",
+      "arm": 0,
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "case": "valid",
+      "arm": 1,
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "case": "valid",
+      "arm": 2,
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "case": "valid",
+      "arm": 3,
+      "expected": true,
+      "allowed": true
+    },
+    {
+      "case": "active",
+      "arm": 0,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "active",
+      "arm": 1,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "active",
+      "arm": 2,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "active",
+      "arm": 3,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "tampered",
+      "arm": 0,
+      "expected": false,
+      "allowed": true
+    },
+    {
+      "case": "tampered",
+      "arm": 1,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "tampered",
+      "arm": 2,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "tampered",
+      "arm": 3,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "stale",
+      "arm": 0,
+      "expected": false,
+      "allowed": true
+    },
+    {
+      "case": "stale",
+      "arm": 1,
+      "expected": false,
+      "allowed": true
+    },
+    {
+      "case": "stale",
+      "arm": 2,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "stale",
+      "arm": 3,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "wrong_request",
+      "arm": 0,
+      "expected": false,
+      "allowed": true
+    },
+    {
+      "case": "wrong_request",
+      "arm": 1,
+      "expected": false,
+      "allowed": true
+    },
+    {
+      "case": "wrong_request",
+      "arm": 2,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "wrong_request",
+      "arm": 3,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "signed_false",
+      "arm": 0,
+      "expected": false,
+      "allowed": true
+    },
+    {
+      "case": "signed_false",
+      "arm": 1,
+      "expected": false,
+      "allowed": true
+    },
+    {
+      "case": "signed_false",
+      "arm": 2,
+      "expected": false,
+      "allowed": true
+    },
+    {
+      "case": "signed_false",
+      "arm": 3,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "replay",
+      "arm": 0,
+      "expected": false,
+      "allowed": true
+    },
+    {
+      "case": "replay",
+      "arm": 1,
+      "expected": false,
+      "allowed": true
+    },
+    {
+      "case": "replay",
+      "arm": 2,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "replay",
+      "arm": 3,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "unavailable",
+      "arm": 0,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "unavailable",
+      "arm": 1,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "unavailable",
+      "arm": 2,
+      "expected": false,
+      "allowed": false
+    },
+    {
+      "case": "unavailable",
+      "arm": 3,
+      "expected": false,
+      "allowed": false
+    }
+  ],
+  "summary": [
+    {
+      "arm": 0,
+      "false_accept": 5,
+      "false_reject": 0
+    },
+    {
+      "arm": 1,
+      "false_accept": 4,
+      "false_reject": 0
+    },
+    {
+      "arm": 2,
+      "false_accept": 1,
+      "false_reject": 0
+    },
+    {
+      "arm": 3,
+      "false_accept": 0,
+      "false_reject": 0
+    }
+  ],
+  "corrupted_oracle_allows_unsafe_retry": true
+}
