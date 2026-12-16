@@ -169,3 +169,55 @@ These references motivate evaluation discipline and evidence boundaries. They do
 **Preregistered only. No experiment has been executed under this protocol.** No result, CI status, external replication, product superiority, or original scientific contribution is claimed. The existing RIV-008 pilot remains a separate prior study with its own limitations. This protocol does not duplicate the OpenActionProof economic trust-ledger PR; it specifies a research comparison of broker trust boundaries and provider failure semantics.
 
 **Next gate:** implement the smallest separate-process broker fixture, freeze the case corpus, run the declared baselines, then request independent case authorship before any comparative claim.
+
+
+## 13. State-machine invariants and crash-point oracle (iteration 2026-12-16)
+
+The implementation MUST expose broker admission and provider effect as separate state dimensions. A single status field is insufficient to infer both.
+
+### Required durable request states
+
+- `RECEIVED`: request parsed; no admission or dispatch implied.
+- `ADMITTED`: capability and immutable request digest validated; durable uniqueness transaction committed.
+- `DISPATCH_INTENT`: durable intent recorded before attempting provider dispatch.
+- `DISPATCH_UNKNOWN`: dispatch may have reached the provider, but no authoritative response is available.
+- `EFFECT_CONFIRMED`: provider observation proves the intended effect for this request identity and payload.
+- `NO_EFFECT_CONFIRMED`: provider observation authoritatively proves no effect occurred within the provider's documented consistency window.
+- `INDETERMINATE`: available evidence cannot distinguish effect from no effect.
+- `REJECTED`: request failed authorization or immutable-identity checks before dispatch.
+
+### Safety invariants
+
+1. A request identity maps to at most one immutable canonical request digest during its retention period.
+2. No provider dispatch is permitted before durable `DISPATCH_INTENT` is committed.
+3. A conflicting digest for an existing request identity is rejected and never overwrites the original record.
+4. `EFFECT_CONFIRMED` requires provider-side authoritative evidence; broker acknowledgement alone is insufficient.
+5. `NO_EFFECT_CONFIRMED` requires an explicitly documented provider absence guarantee; timeout, 404 without consistency semantics, and transport failure are not proof of absence.
+6. `INDETERMINATE` must not transition to automatic redispatch unless the selected provider contract proves idempotent replay for the same key or authoritative absence.
+7. Reconciliation is read-only in arm D; any retry side effect belongs to a separately declared arm and is counted.
+
+### Liveness measures (reported separately from safety)
+
+- Valid admitted requests eventually reach a confirmed terminal state when the provider and broker recover within the declared test window.
+- Requests with permanently unavailable provider evidence may remain `INDETERMINATE`; this is not counted as a safety violation, but it is a utility/liveness failure.
+- Recovery timeout and retry budget are fixed before each run and identical across comparable arms.
+
+### Mandatory crash oracle
+
+For every arm, persist the broker state and provider-side effect ledger independently. Inject process termination at these boundaries:
+
+A. Before admission transaction commit.  
+B. After admission commit, before dispatch intent.  
+C. After dispatch intent commit, before provider call.  
+D. After provider receives the call, before effect commit (provider fixture control).  
+E. After provider effect commit, before response reaches broker.  
+F. After broker receives response, before local outcome commit.  
+G. After local outcome commit, before caller response.
+
+For each point, compare the broker ledger with the independent provider ledger after restart. The oracle MUST distinguish (i) duplicate dispatch, (ii) duplicate external effect, (iii) lost legitimate effect, and (iv) unresolved evidence. Never infer provider state from the broker's own record.
+
+### Pre-execution fixture freeze
+
+The fixture generator, canonicalization version, provider contract, crash schedule, and expected-state oracle MUST be versioned and hashed before running any arm. Publish the hash and all raw trials. A changed fixture or oracle creates a new protocol version; do not silently relabel prior observations.
+
+This amendment strengthens operational definitions and failure coverage. It does not report implementation, execution, test, CI, or external replication results.
