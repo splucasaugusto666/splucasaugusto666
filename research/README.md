@@ -2,6 +2,10 @@
 
 Reliable, Interoperable & Verifiable AI Systems. Independent, AI-assisted research; no institutional affiliation, peer-review claim or external validation. The owner must review before external submission.
 
+## Latest iteration checkpoint
+
+- [2026-12-16 — RIV-009 state-machine and crash-oracle refinement](ITERATION-2026-12-16.md): repository/PR audit, literature update, protocol amendment, CI status and limitations.
+
 ## Verify the evidence in one command
 
 Clone the repository and run (Node.js 18+ recommended, no third-party packages):
