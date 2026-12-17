@@ -34,7 +34,7 @@ Updated `research/RIV-009-PROTOCOL.md` on branch `research/riv009-broker-preregi
 - limits on comparison because external code/data are not available;
 - a fair contract-conformance matrix and stop/go criteria.
 
-The update was committed through the GitHub contents API. Commit SHA: `95be52259d395776c2b11b8caad8a17da8dd9b78`. The file must be read back after this commit for independent remote-integrity confirmation; CI must be checked against the resulting branch head. No product repository code was changed.
+The update was committed through the GitHub contents API. Commit SHA: `95be52259d395776c2b11b8caad8a17da8dd9b78`. Remote read-back confirmed the protocol content; resulting blob SHA: `6975d175502ac670a92cb5080269c12cc73273e8`. The subsequent iteration report was committed as `c596ec74262331bffe1fb34d702d9705ef19b5e1` and read back (blob SHA `6c660994b0a6265b4830dd64d4eb28d45ffb2a2c`). No pull-request workflow run was returned for the report commit, so CI remains unverified, not failed. No product repository code was changed.
 
 ## Adversarial assessment
 
