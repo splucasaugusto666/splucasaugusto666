@@ -221,3 +221,38 @@ For each point, compare the broker ledger with the independent provider ledger a
 The fixture generator, canonicalization version, provider contract, crash schedule, and expected-state oracle MUST be versioned and hashed before running any arm. Publish the hash and all raw trials. A changed fixture or oracle creates a new protocol version; do not silently relabel prior observations.
 
 This amendment strengthens operational definitions and failure coverage. It does not report implementation, execution, test, CI, or external replication results.
+
+
+## 11. Prior-art overlap and revised contribution boundary (2026-12-17)
+
+A targeted literature search identified two directly overlapping studies that must be treated as prior art before implementation:
+
+1. Jiapeng Li, **"Where Does Exactly-Once Live? Model, Harness, and Tool-Contract Effects on Duplicate Side Effects in LLM Agents"** (September 2026, Microsoft Research publication page linking to arXiv). The study introduces LIMBO, six services, optional idempotency keys, eventually consistent/missing read paths, twelve fault modes, and a committed-effect ledger. It directly studies where duplicate suppression belongs across model, harness, and tool contract. Source: https://www.microsoft.com/en-us/research/publication/where-does-exactly-once-live-model-harness-and-tool-contract-effects-on-duplicate-side-effects-in-llm-agents/
+
+2. Song Xu, **"Idempotency Is Not Recovery: A Fault-Injection Study of Language-Model Agent Tool Actions"** (arXiv:2611.23353, 2026-11-17). The paper studies authorization, a durable action ledger, target-side idempotency, reconciliation, evidence sealing, a separate target-side effect oracle, ten fault classes, four configurations and three ablations. It reports 7,513 trials per platform, while explicitly limiting the claim to one implementation on two hosts rather than independent replication. The manuscript states that code, aggregate tables, full records and execution environment are not publicly deposited; access requires author authorization and privacy review. Sources: https://arxiv.org/abs/2611.23353 and https://arxiv.org/html/2611.23353
+
+### Novelty assessment
+
+The broad RIV-009 premise—durable identity, idempotency, crash recovery, reconciliation, and an independent target-side oracle—is **not novel on the evidence now available**. The current protocol must not be represented as a new exactly-once method, a first fault-injection study, or a new general broker architecture. Its current contribution is a proposed independent protocol and implementation evaluation, not a demonstrated scientific discovery.
+
+### Revised scope and decision gate
+
+RIV-009 is narrowed to an **independent, low-cost replication and extension of capability-bound admission across a separate broker process**, not a reproduction of the full LIMBO or Xu study. The potentially differentiating questions are:
+
+- Does a cryptographically authenticated, audience- and scope-bound capability prevent cross-process request substitution and confused-deputy admission when request IDs, operation names, resource scopes, and canonical payload digests are independently checked by the broker?
+- Under concurrent retries, does immutable request identity plus digest conflict detection preserve one admission while rejecting same-ID/different-payload reuse?
+- Which provider-contract assumptions (key retention, key scope, read consistency, authoritative absence, and queryability) are sufficient for a broker to resolve outcomes without blind redispatch?
+
+These are candidate extensions, not established novelties. Before implementation, the owner/reviewer must compare the full methods and supplementary material of both papers against this revised scope. If the capability-binding and provider-contract questions are already materially covered, RIV-009 must be reframed as a replication artifact or stopped; do not manufacture novelty by renaming components.
+
+### Fair comparison and feasibility constraints
+
+- The Xu manuscript is available as a preprint, but its stated code and raw records are not publicly deposited. Do not claim exact reproduction of its runtime, data, or results. Do not seek restricted materials without authorization.
+- LIMBO and the Xu study are methodological references, not runnable baselines unless their source, license, exact version, and supported contracts can be independently verified.
+- Any new experiment must use a fresh, pre-hashed case corpus and an oracle stored outside the broker's trust boundary. Cases authored by the implementer must be labeled developer-authored; a held-out independent set is mandatory for an independent-case claim.
+- The minimum useful experiment is a narrow contract-conformance matrix: valid capability; altered audience/scope/digest; expired/replayed capability; same-ID/same-payload retry; same-ID/different-payload conflict; concurrent identical requests; provider key retained vs expired; authoritative absence vs eventual-consistency delay vs unavailable read path. Report raw counts, unsupported contracts and indeterminate states.
+- Do not pool these outcomes with RIV-004/RIV-005, and do not compare their scores with LIMBO or Xu's results. Different fixtures, systems, fault distributions and outcome definitions make such a numerical ranking invalid.
+
+### Stop/go criteria
+
+Proceed only if the owner accepts the narrowed contribution and the literature review finds a defensible uncovered question. Stop or reclassify as replication if no distinct question survives review, if an independent effect oracle cannot be maintained, or if the provider contract cannot be faithfully implemented. No external submission, outreach, or request for restricted data is authorized by this protocol.
