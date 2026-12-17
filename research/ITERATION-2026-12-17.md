@@ -58,3 +58,12 @@ The update was committed through the GitHub contents API. Commit SHA: `95be52259
 Technical, scientific, and adoption dimensions remain separate. All APEX global scores remain NA where comparable current evidence is absent. No aggregate or TOP 1 claim is justified. No external outreach, PR, application, arXiv/Zenodo/Hugging Face submission, paid service, or spending was performed.
 
 **Owner decision:** approve the narrowed research question only if the full prior-art comparison supports a distinct extension; otherwise choose replication-only or stop. Also review AI-assisted authorship/disclosure before any external dissemination.
+
+
+## Prior published study checkpoints re-read
+
+- RIV-004 confirms a matched decision tie between the pinned OpenActionProof scoped verifier and Verieffect exact SQLite-row configuration: both recorded TP=2, TN=7, FP=3, FN=0, with 3/10 invalid histories accepted. This is a narrow fixture comparison, not a general product ranking.
+- RIV-005 reports the complete-plan transaction broker accepted 0/10 invalid fixtures versus 3/10 for the post-hoc reference, with two bypass controls. The report explicitly states the intervention is not a fair product comparison and did not test process isolation, concurrency, crash recovery, privilege separation, or independent fixtures.
+- The RIV-008 report path expected by the prior checkpoint was not found at `research/RIV-008/REPORT.md` (HTTP 404). The open PR #2 is therefore the accessible checkpoint, not a verified published report at that path.
+
+These readings reinforce the pivot: RIV-009 must not repeat RIV-004/005's SQLite-only claims, nor the broad fault-injection/recovery study now present in Xu (2026). Its only defensible candidate extension is a distinct capability-bound, separate-process trust boundary and provider-contract conformance evaluation; even that remains subject to full prior-art review.
