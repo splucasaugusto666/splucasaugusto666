@@ -256,3 +256,28 @@ These are candidate extensions, not established novelties. Before implementation
 ### Stop/go criteria
 
 Proceed only if the owner accepts the narrowed contribution and the literature review finds a defensible uncovered question. Stop or reclassify as replication if no distinct question survives review, if an independent effect oracle cannot be maintained, or if the provider contract cannot be faithfully implemented. No external submission, outreach, or request for restricted data is authorized by this protocol.
+
+
+## 14. Additional prior art review (2026-12-19)
+
+A fresh primary-source search identified further work that materially narrows the remaining RIV-009 gap. These sources were not part of the 2026-12-17 review:
+
+1. Zihao Wang, **Safe Continuation in LLM Agents: Runtime and Tool-Contract Boundaries** (arXiv:2612.02524, 2026-12-01). The paper formalizes operational ambiguity, distinguishes runtime continuity from application-specific tool-contract semantics and model policy, and reports matched interventions for resumable invocation, durable state, effect-aware interfaces, and postcondition verification. This is a very close overlap with RIV-009's recovery boundary, immutable identity, provider contract, and terminal evidence questions. RIV-009 must not claim novelty for safe continuation, tool-contract boundary analysis, or generic recovery mechanisms. https://arxiv.org/abs/2612.02524
+
+2. Kangqi Zhang et al., **Promptly Crashed: Systematic Crash Consistency Testing for LLM Agents** (arXiv:2612.18011, 2026-12-11). PromptCrash maps agent tool calls to file-system operations and explores crash-consistency states across agent workloads. It is adjacent rather than a direct broker baseline: its primary object is file-system persistence and multi-call workspace updates, not capability authorization or provider-side external-effect reconciliation. It nevertheless overlaps crash injection and agent-aware recovery methodology. https://arxiv.org/abs/2612.18011
+
+3. Junru Zhu et al., **Failure-Transparent Agents: Benchmarking Post-Failure Reporting in Tool-Using Language Models** (arXiv:2609.35732v2, revised 2026-12-10). FTA fixes failed observations and evidence states before generation, then measures unsupported success claims under evidence contracts and pressure conditions. This is directly relevant to the reporting layer but does not by itself establish external side effects or broker correctness. RIV-009 must separate agent-reported status from broker/provider state and should not claim novelty for structured evidence contracts preventing unsupported success reports. https://arxiv.org/abs/2609.35732
+
+4. OpenAI, **Staying in the loop: Measuring human oversight of agent-mediated AI research** (2026-12-18). The report measures researchers' understanding of consequential agent decisions and disclosure. It supports explicit owner review, change logs, and human accountability for protocol changes; it is not a broker-performance baseline. https://openai.com/index/human-oversight-of-ai-research/
+
+### Revised overlap assessment
+
+The broad RIV-009 scope is now substantially covered by multiple recent studies: durable identity/idempotency and recovery (LIMBO; Xu), safe continuation and operational ambiguity (Wang), agent-aware crash consistency (PromptCrash), and evidence-grounded post-failure reporting (FTA). The current protocol is valuable as a preregistered synthesis/replication plan, but no original contribution has been demonstrated.
+
+The only remaining candidate extension worth screening is narrowly stated: **cross-process capability admission conformance under explicit issuer separation**, with a broker independently recomputing canonical payload digests and enforcing subject, audience, operation, resource, expiry, nonce, and same-ID/different-payload rejection. Even this may already be covered in Wang's full methods or other capability-security literature. It is not a novelty claim.
+
+### Mandatory next gate
+
+Before implementation, produce a row-by-row claim-to-evidence matrix against the full versions of LIMBO, Xu, Wang, PromptCrash, and FTA, plus relevant capability-security and distributed-systems sources. For each claim record: exact section/page, threat model, trust boundary, identity construction, payload binding, replay semantics, concurrency behavior, provider assumptions, oracle independence, failure schedule, public artifact availability, and limitation. If the candidate is not clearly distinct, stop RIV-009 novelty work and reclassify the protocol as a replication/conformance artifact.
+
+No implementation, experiment, independent replication, or result is claimed by this literature amendment.
