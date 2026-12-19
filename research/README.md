@@ -9,6 +9,9 @@ Reliable, Interoperable & Verifiable AI Systems. Independent, AI-assisted resear
 - [2026-12-16 — RIV-009 state-machine and crash-oracle refinement](ITERATION-2026-12-16.md): repository/PR audit, literature update, protocol amendment, CI status and limitations.
 - [2026-12-16 — RIV-009 state-machine and crash-oracle refinement](ITERATION-2026-12-16.md): repository/PR audit, literature update, protocol amendment, CI status and limitations.
 
+- [2026-12-19 — Expanded prior-art gate](ITERATION-2026-12-19.md): new literature overlap review, repository/CI snapshot, and limitations.
+- [RIV-009 prior-art matrix](RIV-009-PRIOR-ART-MATRIX-2026-12-19.md): claim-level overlap assessment; novelty remains unresolved.
+
 ## Verify the evidence in one command
 
 Clone the repository and run (Node.js 18+ recommended, no third-party packages):
