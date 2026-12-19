@@ -26,3 +26,13 @@ Checked 2026-11-23. No applications, external submissions or spending authorized
 4. Seek owner approval before any external contact, submission or application.
 
 Automation creation was attempted for 10:00 America/Sao_Paulo daily; rejected because the account has five active tasks and a limit of five. No existing tasks were changed.
+
+
+## Status refresh — 2026-12-19
+
+- **SPAR Spring 2027:** applications are open through 2027-01-13. Potentially adjacent listings include [AI for Epistemics](https://sparai.org/projects/sp27/spar_project_01m9w2sff1fwvt1ka41gh9vw1p/) (5 hours/week minimum) and [Standards Fellow](https://sparai.org/projects/sp27/spar_project_01m9w34sdkefev6yvzy1aas55q/) (10 hours/week minimum). Check project requirements and schedule before deciding.
+- **Important application constraint:** the official SPAR form explicitly prohibits AI-written, rewritten, polished, or translated free-text responses. AI may be used only for high-level project suggestions or feedback. Any application answers must be written independently by the applicant. No application has been drafted or submitted in this iteration.
+- **arXiv / Zenodo / Hugging Face:** still not ready for submission/deposit. RIV-009 has no implementation, experiment, independent case authorship, or established novelty. A future Zenodo archive may be appropriate for a reviewed replication artifact after license and authorship checks; a Hugging Face dataset is premature until the fixture corpus and license are stable.
+- **External contributions:** continue to prepare local, minimal reproducible issue candidates only. No external outreach or PR without specific owner authorization and maintainer-policy review.
+
+Official sources checked 2026-12-19: https://sparai.org/projects/sp27/ ; https://forms.sparai.org/spar/mentee-app?project=rec8RybPH2kNV6qDa .
