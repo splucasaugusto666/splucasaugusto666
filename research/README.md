@@ -4,13 +4,12 @@ Reliable, Interoperable & Verifiable AI Systems. Independent, AI-assisted resear
 
 ## Latest iteration checkpoint
 
+- [2026-12-20 — Evidence audit and prior-art expansion](ITERATION-2026-12-20.md): 1,526 deterministic record-integrity assertions over 1,428 published rows; no experiment rerun or independent replication.
+- [RIV-009 prior-art matrix](RIV-009-PRIOR-ART-MATRIX-2026-12-19.md): updated 2026-12-20 with METR Hawk, ContractBench, and Agent-as-a-Verifier; novelty remains unresolved.
+- [2026-12-19 — Expanded prior-art gate](ITERATION-2026-12-19.md): literature overlap review, repository/CI snapshot, and limitations.
 - [2026-12-18 — RIV-004 record audit and RIV-009 prior-art gate](ITERATION-2026-12-18.md): 176 assertions over published RIV-004 records; no new experiment or independent replication.
 - [2026-12-17 — Prior-art audit and preregistration correction](ITERATION-2026-12-17.md): narrowed RIV-009 novelty claims after LIMBO and arXiv:2611.23353 review.
 - [2026-12-16 — RIV-009 state-machine and crash-oracle refinement](ITERATION-2026-12-16.md): repository/PR audit, literature update, protocol amendment, CI status and limitations.
-- [2026-12-16 — RIV-009 state-machine and crash-oracle refinement](ITERATION-2026-12-16.md): repository/PR audit, literature update, protocol amendment, CI status and limitations.
-
-- [2026-12-19 — Expanded prior-art gate](ITERATION-2026-12-19.md): new literature overlap review, repository/CI snapshot, and limitations.
-- [RIV-009 prior-art matrix](RIV-009-PRIOR-ART-MATRIX-2026-12-19.md): claim-level overlap assessment; novelty remains unresolved.
 
 ## Verify the evidence in one command
 
